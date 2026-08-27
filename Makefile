@@ -1,3 +1,10 @@
+#Linux 
+
+#CC=arm-none-eabi-gcc
+#OBJ_TOOL= arm-none-eabi-objcopy
+#CC      = arm-none-eabi-gcc
+#AS      = arm-none-eabi-gcc
+#OBJCOPY = arm-none-eabi-objcopy
 
 TARGET = main
 
@@ -5,7 +12,7 @@ CC_DIR := G:/Embedded/Makefiile_Embedded/GNU_Make/GNU_Arm_ToolChain/10_2021_10
 
 CC      = $(CC_DIR)/bin/arm-none-eabi-gcc
 AS      = $(CC_DIR)/bin/arm-none-eabi-gcc
-OBJCOPY = $(CC_DIR)/arm-none-eabi/bin/objcopy.exe
+OBJCOPY = $(CC_DIR)/arm-none-eabi-objcopy.exe
 
 SRC_DIRS = User/src \
 		  Startup \
@@ -46,11 +53,16 @@ $(PATH_OUTPUT)/$(TARGET).elf: $(PATH_OBJ)
 	$(CC) $(LDFLAGS) -o $@ $^
 $(PATH_OUTPUT)/$(TARGET).bin:$(PATH_OUTPUT)/$(TARGET).elf
 	$(OBJCOPY) -O binary "$^" "$@"
-
+#Linux 
+#$(PATH_OUTPUT)/GPIO.hex:$(PATH_OUTPUT)/GPIO.elf
+#	$(OBJ_TOOL) -O ihex "$^" "$@"
 flash: $(PATH_OUTPUT)/$(TARGET).bin
 	./STM32_ST-LINK_Utility/ST-LINK_Utility/ST-LINK_CLI.exe -ME
 	./STM32_ST-LINK_Utility/ST-LINK_Utility/ST-LINK_CLI.exe -p "$(PATH_OUTPUT)/$(TARGET).bin" 0x08000000
 	./STM32_ST-LINK_Utility/ST-LINK_Utility/ST-LINK_CLI.exe -rst
+# Linux:
+#flash:$(PATH_OUTPUT)/$(TARGET).bin
+	# st-flash write "./$(PATH_OUTPUT)/$(TARGET).bin" 0.08000000
 clean:
 	rm -f $(PATH_OUTPUT)/*
 print-%:
