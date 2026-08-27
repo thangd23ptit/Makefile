@@ -7,7 +7,7 @@
 #OBJCOPY = arm-none-eabi-objcopy
 
 TARGET = main
-
+#Thay doi duong dan tuy vao phan arm-none-eabi ở đâu
 CC_DIR := G:/Embedded/Makefiile_Embedded/GNU_Make/GNU_Arm_ToolChain/10_2021_10
 
 CC      = $(CC_DIR)/bin/arm-none-eabi-gcc
